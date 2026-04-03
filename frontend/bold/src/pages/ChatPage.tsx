@@ -32,18 +32,24 @@ function ChatPage() {
       text: trimmed,
     }
 
-    setMessages((prev) => [...prev, newUserMessage])
+    const updatedMessages = [...messages, newUserMessage]
+
+    setMessages(updatedMessages)
     setInputValue('')
     setIsSending(true)
 
     try {
-      const res = await fetch('https://subrata-code--own-chatbot-chatbot-web-dev.modal.run/chat', {
+      const res = await fetch('https://subrata-code--own-chatbot-chatbot-web.modal.run/chat', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
           message: trimmed,
+          history: updatedMessages.map((m) => ({
+            role: m.sender === 'user' ? 'user' : 'assistant',
+            content: m.text,
+          })),
         }),
       })
 
